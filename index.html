@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Getas Ikan Keju Bangka</title>
+
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4">
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        /* ─── ROOT VARIABLES ─── */
+        :root {
+            --bg: #F8F3E8;
+            --card: #FFFDF8;
+            --navy: #183153;
+            --gold: #D6B15A;
+            --gold-soft: #E9D29A;
+            --gold-border: #E5D3A5;
+            --text: #183153;
+        }
+
+        /* ─── GLOBAL BASE ─── */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #F8F3E8;
+            color: #183153;
+        }
+
+        .font-serif-luxury {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-none {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes soft-float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        .animate-float-box {
+            animation: soft-float 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-dots {
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        .loading-dot {
+            animation: pulse-dots 1.4s infinite ease-in-out;
+        }
+        .loading-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .loading-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* ─── COMPONENTS ─── */
+        .product-tag {
+            background: var(--gold);
+            color: #FFFDF8;
+            font-size: 7px;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .toast-base {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.95);
+            width: 340px;
+            background: #FFFDF8f2;
+            backdrop-filter: blur(20px);
+            border: 1px solid #C89B3C40;
+            padding: 16px;
+            border-radius: 24px;
+            color: #16324F;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .toast-base.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+            pointer-events: auto;
+        }
+        .toast-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #C89B3C15;
+            border: 1px solid #C89B3C30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .toast-icon i {
+            color: #C89B3C;
+            font-size: 18px;
+        }
+
+        .category-btn {
+            background: #FFFDF8;
+            border: 2px solid #183153;
+            color: #183153;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: fit-content;
+        }
+        .category-btn.active {
+            background: #D6B15A;
+            color: white;
+            border-color: #D6B15A;
+            box-shadow: 0 6px 20px rgba(214, 177, 90, .3);
+            transform: translateY(-2px);
+        }
+        .category-btn:hover:not(.active) {
+            border-color: #C89B3C60;
+            color: #16324F;
+        }
+
+        .btn-gold {
+            background: #C89B3C !important;
+            color: #FFFDF8 !important;
+            font-weight: 700;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-gold:hover {
+            background: #E2C06B !important;
+            transform: scale(1.05);
+            color: #16324F !important;
+        }
+        .btn-gold:active {
+            transform: scale(0.95);
+        }
+
+        .promo-card {
+            background: #FFFDF8;
+            border: 2px solid #E5D3A5;
+            border-radius: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .05);
+        }
+
+        /* ─── BOTTOM NAV ─── */
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            color: #8B5A2B;
+            transition: color 0.25s ease;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            font-family: inherit;
+            padding: 4px 0;
+        }
+        .nav-btn i {
+            font-size: 18px;
+            transition: color 0.25s ease;
+        }
+        .nav-btn span {
+            font-size: 9px;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+        .nav-btn.active {
+            color: #C89B3C;
+        }
+        .nav-btn:hover:not(.active) {
+            color: #16324F;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background: #8B5A2B;
+            color: #FFFDF8;
+            font-size: 8px;
+            font-weight: 700;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #FFFDF8;
+        }
+        .cart-badge.hidden {
+            display: none;
+        }
+
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: #FFFDF8;
+            border: 1px solid #C89B3C20;
+            color: #16324F;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .qty-btn:hover {
+            background: #F7F1E5;
+            border-color: #C89B3C60;
+        }
+        .qty-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* ─── KATEGORI SCROLL ─── */
+        .kategori-wrapper {
+            position: relative;
+            overflow: visible;
+        }
+        .kategori-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 4px 0 12px 0;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        .kategori-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .kategori-scroll .category-btn {
+            flex: 0 0 auto;
+            padding: 8px 18px;
+            font-size: 13px;
+            border-radius: 999px;
+            background: #FFFDF8;
+            border: 2px solid #E5D3A5;
+            color: #183153;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            white-space: nowrap;
+        }
+        .kategori-scroll .category-btn.active {
+            background: #D6B15A;
+            color: white;
+            border-color: #D6B15A;
+            box-shadow: 0 10px 28px rgba(214, 177, 90, 0.22), 0 4px 12px rgba(214, 177, 90, 0.10);
+            transform: translateY(-1px);
+        }
+        .kategori-scroll .category-btn:hover:not(.active) {
+            border-color: #C89B3C80;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        /* ─── PROFIL SUBPAGE ─── */
+        .profil-subpage {
+            display: none;
+        }
+        .profil-subpage.active {
+            display: block;
+        }
+
+        /* ─── CHECKOUT STEP ─── */
+        .checkout-step {
+            display: none;
+        }
+        .checkout-step.active {
+            display: block;
+        }
+
+        .alamat-item.selected,
+        .payment-item.selected {
+            border-color: #C89B3C !important;
+            background: #F7F1E5 !important;
+        }
+
+        /* ─── MODAL ULASAN ─── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal-box {
+            width: 90%;
+            max-width: 340px;
+            background: #FFFDF8;
+            border-radius: 32px;
+            padding: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .rating-star {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 32px;
+        }
+        .rating-star:hover {
+            transform: scale(1.2);
+        }
+        .rating-star.active {
+            color: #D6B15A !important;
+        }
+    </style>
+</head>
+
+<body class="flex justify-center min-h-screen items-center py-4 px-2 bg-[#F7F1E5]">
+
+    <div class="w-[390px] h-[844px] bg-[#F7F1E5] relative flex flex-col rounded-[32px] overflow-hidden border border-[#C89B3C]/30 shadow-[0_0_60px_rgba(0,0,0,0.08)]">
+
+        <!-- ═══ SPLASH SCREEN ═══ -->
+        <div id="splash-screen" class="absolute inset-0 bg-[#FFFDF8] z-50 flex flex-col items-center justify-center transition-opacity duration-700 ease-out">
+            <div class="flex flex-col items-center space-y-6 -mt-12">
+                <div class="animate-float-box w-28 h-28 rounded-[28px] bg-gradient-to-br from-[#E2C06B] via-[#C89B3C] to-[#8B5A2B] flex flex-col items-center justify-center shadow-[0_20px_40px_rgba(0,0,0,0.1)]">
+                    <i class="fas fa-bridge text-4xl text-[#16324F]"></i>
+                </div>
+                <div class="text-center space-y-1.5">
+                    <h2 class="font-serif-luxury text-3xl font-bold text-[#16324F] tracking-wide">Getas Ikan Keju</h2>
+                    <p class="text-[10px] uppercase tracking-[0.25em] text-[#C89B3C] font-semibold">Premium Bangka Heritage</p>
+                </div>
+                <div class="flex gap-2 pt-3">
+                    <span class="loading-dot w-2 h-2 rounded-full bg-[#C89B3C]"></span>
+                    <span class="loading-dot w-2 h-2 rounded-full bg-[#C89B3C]"></span>
+                    <span class="loading-dot w-2 h-2 rounded-full bg-[#C89B3C]"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ TOAST NOTIFICATIONS ═══ -->
+        <div id="toast-wishlist" class="toast-base">
+            <div class="toast-icon"><i id="wishlist-icon-toast" class="fas fa-check"></i></div>
+            <div>
+                <h5 id="wishlist-title" class="font-bold text-sm text-[#16324F]">Masuk Favorit 💛</h5>
+                <p id="wishlist-subtext" class="text-[11px] text-[#C89B3C]/80 mt-0.5 truncate">Produk disimpan untuk nanti</p>
+            </div>
+        </div>
+        <div id="toast-cart" class="toast-base">
+            <div class="toast-icon"><i id="cart-icon-toast" class="fas fa-shopping-basket"></i></div>
+            <div>
+                <h5 id="cart-title" class="font-bold text-sm text-[#16324F]">Ditambahkan! 🎉</h5>
+                <p id="cart-subtext" class="text-[11px] text-[#C89B3C]/80 mt-0.5 truncate">Produk masuk ke keranjang</p>
+            </div>
+        </div>
+
+        <!-- ═══ MODAL ULASAN ═══ -->
+        <div id="modal-ulasan" class="modal-overlay">
+            <div class="modal-box">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-serif-luxury text-lg font-bold text-[#16324F]">⭐ Beri Ulasan</h3>
+                    <button onclick="closeModalUlasan()" class="text-[#8B5A2B] hover:text-[#16324F] transition-colors">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="space-y-3">
+                    <p id="ulasan-order-id" class="text-[10px] text-[#8B5A2B]">Pesanan: #GETAS-XXXX</p>
+                    <p id="ulasan-produk" class="text-xs font-bold text-[#16324F]"></p>
+                    <div class="text-center">
+                        <p class="text-[10px] text-[#8B5A2B] mb-2">Tap bintang untuk memberi rating:</p>
+                        <div class="flex gap-2 justify-center" id="modal-rating-stars">
+                            <span class="rating-star" data-value="1">☆</span>
+                            <span class="rating-star" data-value="2">☆</span>
+                            <span class="rating-star" data-value="3">☆</span>
+                            <span class="rating-star" data-value="4">☆</span>
+                            <span class="rating-star" data-value="5">☆</span>
+                        </div>
+                        <p id="rating-label" class="text-[10px] text-[#8B5A2B] font-medium mt-1">Pilih rating bintang</p>
+                    </div>
+                    <textarea id="modal-ulasan-text" placeholder="Tulis ulasanmu..." class="w-full p-3 rounded-xl border border-[#E5D3A5] text-xs focus:outline-none focus:border-[#C89B3C] h-24 resize-none"></textarea>
+                    <button onclick="kirimUlasanDariModal()" class="w-full py-3 rounded-full bg-gradient-to-r from-[#E2C06B] via-[#C89B3C] to-[#8B5A2B] text-[#FFFDF8] text-xs font-bold tracking-wide shadow-[0_4px_20px_rgba(201,154,59,0.15)] hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer">
+                        Kirim Ulasan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ SCROLLABLE CONTENT ═══ -->
+        <div class="flex-1 overflow-y-auto pb-[80px] scrollbar-none relative">
+
+            <!-- ─── PAGE: HOME ─── -->
+            <section id="page-home" class="p-5 space-y-5">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#C89B3C] to-[#E2C06B] flex items-center justify-center text-[#FFFDF8]">
+                            <i class="fas fa-fish text-sm"></i>
+                        </div>
+                        <h1 class="font-serif-luxury text-xl font-bold text-[#16324F] tracking-wide">Getas Ikan Keju</h1>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="switchPage('wishlist')" class="w-8 h-8 rounded-full bg-[#FFFDF8] border border-[#E5D3A5] flex items-center justify-center text-[#C89B3C] text-xs hover:text-[#C89B3C] hover:border-[#C89B3C]/40 transition-all cursor-pointer active:scale-90 relative">
+                            <i class="fas fa-heart"></i>
+                            <span id="wishlist-badge" class="cart-badge hidden">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 🔥 Hero Banner -->
+                <div onclick="selectCategory('semua')" class="group relative rounded-[32px] overflow-hidden h-44 flex items-center p-6 border border-[#C89B3C]/20 bg-[#FFFDF8] cursor-pointer transition-all duration-300 shadow-md hover:shadow-[0_10px_30px_rgba(201,154,59,0.08)]">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out scale-100 group-hover:scale-105" style="background-image: url('https://i.ibb.co.com/xqrvHZXv/IMAGE.jpg');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#F1E8D5]/95 via-[#F1E8D5]/80 to-[#F1E8D5]/20"></div>
+                    <div class="absolute inset-0 bg-black/10"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-white/65 via-white/40 to-transparent"></div>
+                    <div class="z-10 max-w-[75%] space-y-2 transform transition-transform duration-300 group-hover:translate-x-1">
+                        <span class="bg-[#C89B3C] text-[#FFFDF8] text-[8px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">NEW ARRIVAL</span>
+                        <h3 class="font-serif-luxury text-2xl font-bold text-[#16324F] leading-tight">Getas Ikan Keju Premium</h3>
+                        <p class="text-[10px] text-[#C89B3C] font-medium flex items-center gap-1">
+                            Makanan Nusantara <i class="fas fa-arrow-right text-[8px] transition-transform duration-300 group-hover:translate-x-1"></i>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kategori -->
+                <div class="kategori-wrapper">
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-[#C89B3C]">KATEGORI</h4>
+                        <span onclick="selectCategory('semua')" class="text-[10px] text-[#8B5A2B] cursor-pointer hover:text-[#16324F] transition-colors flex-shrink-0">Lihat Semua</span>
+                    </div>
+                    <div class="kategori-scroll" id="category-pills"></div>
+                </div>
+
+                <!-- 🔥 Promo Spesial -->
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="font-serif-luxury text-lg font-bold text-[#16324F]">Promo Spesial</h4>
+                        <div class="flex gap-1">
+                            <span class="w-5 h-1 bg-[#C89B3C] rounded-full"></span>
+                            <span class="w-1.5 h-1.5 bg-[#E2C06B] rounded-full"></span>
+                            <span class="w-1.5 h-1.5 bg-[#E2C06B] rounded-full"></span>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 overflow-x-auto pb-1 scrollbar-none">
+                        <div class="bg-[#FFFDF8] border border-[#C89B3C]/20 rounded-[32px] p-4 flex flex-col justify-between min-w-[220px] shadow-md transition-all hover:border-[#C89B3C]/40">
+                            <div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-14 h-14 rounded-2xl bg-cover bg-center flex-shrink-0" style="background-image: url('https://i.ibb.co.com/hJsMXbR6/IMAGE.jpg');"></div>
+                                    <div>
+                                        <h5 class="text-sm font-bold text-[#16324F]">Diskon 25%</h5>
+                                        <p class="text-[10px] text-[#C89B3C]/80">Pembelian pertama</p>
+                                    </div>
+                                </div>
+                                <p class="text-xs font-bold text-[#C89B3C] mt-3">Kode: <span class="text-[#16324F]">GETAS25</span></p>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-[9px] text-[#8B5A2B]">Min. Rp 50k</span>
+                                <button onclick="copyPromoCode('GETAS25')" class="btn-gold text-[10px] font-bold px-3 py-1.5 rounded-xl transition-all active:scale-95">Salin</button>
+                            </div>
+                        </div>
+                        <div class="bg-[#FFFDF8] border border-[#C89B3C]/20 rounded-[32px] p-4 flex flex-col justify-between min-w-[220px] shadow-md transition-all hover:border-[#C89B3C]/40">
+                            <div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-14 h-14 rounded-2xl bg-cover bg-center flex-shrink-0" style="background-image: url('https://i.ibb.co.com/hJsMXbR6/IMAGE.jpg');"></div>
+                                    <div>
+                                        <h5 class="text-sm font-bold text-[#16324F]">Free Ongkir</h5>
+                                        <p class="text-[10px] text-[#C89B3C]/80">Min. Rp 120k</p>
+                                    </div>
+                                </div>
+                                <p class="text-xs font-bold text-[#C89B3C] mt-3">Kode: <span class="text-[#16324F]">GETASFREE</span></p>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-[9px] text-[#8B5A2B]">Jabodetabek</span>
+                                <button onclick="copyPromoCode('GETASFREE')" class="btn-gold text-[10px] font-bold px-3 py-1.5 rounded-xl transition-all active:scale-95">Salin</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Best Seller -->
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-[#C89B3C]">TERLARIS ✨</h4>
+                        <span onclick="selectCategory('semua')" class="text-[10px] text-[#8B5A2B] cursor-pointer hover:text-[#16324F] transition-colors">Semua <i class="fas fa-chevron-right text-[8px]"></i></span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3" id="best-seller-grid"></div>
+                </div>
+
+                <!-- Warisan Kuliner Bangka -->
+                <div class="bg-gradient-to-b from-[#FFFDF8] to-[#F7F1E5] rounded-[32px] p-6 text-center border border-[#C89B3C]/20 space-y-3 shadow-inner">
+                    <span class="text-[8px] uppercase tracking-[0.25em] text-[#C89B3C] font-bold">Warisan Kuliner Bangka</span>
+                    <h4 class="font-serif-luxury text-xl font-bold text-[#16324F] leading-tight">Dari Bangka <br /> <span class="text-[#C89B3C]">Untuk Indonesia</span></h4>
+                    <p class="text-[10px] text-[#8B5A2B] leading-relaxed max-w-[90%] mx-auto">Getas Ikan Keju Bangka — perpaduan autentik ikan tenggiri segar dengan keju premium dalam kemasan modern yang siap menggoyang lidah.</p>
+                </div>
+            </section>
+
+            <!-- ─── PAGE: MENU ─── -->
+            <section id="page-menu" class="hidden p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <button onclick="switchPage('home')" class="text-[#16324F] text-sm hover:text-[#C89B3C] transition-colors">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <h2 class="font-serif-luxury text-xl font-bold text-[#16324F] tracking-wide">Menu</h2>
+                    </div>
+                    <button class="w-7 h-7 rounded-full bg-[#FFFDF8] border border-[#C89B3C]/20 flex items-center justify-center text-[#8B5A2B] text-xs hover:text-[#16324F] transition-colors">
+                        <i class="fas fa-sliders-h"></i>
+                    </button>
+                </div>
+                <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-none kategori-scroll" id="menu-pills-container"></div>
+                <div class="space-y-3" id="menu-list-container"></div>
+            </section>
+
+            <!-- ─── PAGE: WISHLIST ─── -->
+            <section id="page-wishlist" class="hidden p-5 space-y-4">
+                <div class="flex items-center gap-3 mb-4">
+                    <button onclick="switchPage('home')" class="w-8 h-8 rounded-full bg-[#FFFDF8] border border-[#C89B3C]/20 flex items-center justify-center text-[#8B5A2B] text-xs hover:text-[#C89B3C] transition-colors cursor-pointer active:scale-95">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2 class="font-serif-luxury text-xl font-bold text-[#16324F] tracking-wide">💛 Favorit</h2>
+                </div>
+                <div id="wishlist-container" class="space-y-3"></div>
+                <div id="wishlist-empty" class="text-center py-10">
+                    <div class="w-20 h-20 rounded-[32px] bg-[#FFFDF8] border border-[#C89B3C]/20 flex items-center justify-center mx-auto">
+                        <i class="fas fa-heart text-2xl text-[#C89B3C]/50"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-[#16324F] mt-4">Belum Ada Favorit</h3>
+                    <p class="text-xs text-[#C89B3C]/80 font-medium mt-1">Yuk, tambahkan produk favoritmu!</p>
+                    <button onclick="switchPage('menu'); selectCategory('semua')" class="mt-4 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#E2C06B] via-[#C89B3C] to-[#8B5A2B] text-[#FFFDF8] text-xs font-bold shadow-[0_4px_15px_rgba(201,154,59,0.2)] hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+                        Lihat Menu
+                    </button>
+                </div>
+            </section>
+
+            <!-- ─── PAGE: KERANJANG + CHECKOUT ─── -->
+            <section id="page-keranjang" class="hidden p-5 flex flex-col h-full relative">
+                <div class="flex items-center justify-between mb-5 flex-shrink-0">
+                    <div class="flex items-center gap-3">
+                        <button onclick="switchPage('home')" class="w-8 h-8 rounded-full bg-[#FFFDF8] border border-[#C89B3C]/20 flex items-center justify-center text-[#8B5A2B] text-xs hover:text-[#C89B3C] transition-colors cursor-pointer active:scale-95">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <h2 class="font-serif-luxury text-xl font-bold text-[#16324F] tracking-wide">Keranjang</h2>
+                    </div>
+                    <button onclick="clearAllCart()" class="text-xs text-[#8B5A2B]/80 font-medium hover:text-[#8B5A2B] transition-colors cursor-pointer">
+                        Hapus Semua
+                    </button>
+                </div>
+
+                <div id="cart-content-wrapper" class="flex-1 flex flex-col overflow-hidden">
+                    <div id="cart-items-list" class="flex-1 overflow-y-auto space-y-3 pr-1 scrollbar-none"></div>
+                    <div id="cart-footer-summary" class="border-t border-[#C89B3C]/20 pt-4 pb-2 bg-[#F7F1E5] space-y-4 flex-shrink-0 hidden">
+                        <div class="flex justify-between items-center px-1">
+                            <span class="text-xs text-[#8B5A2B]">Total</span>
+                            <span id="cart-total-price" class="text-base font-bold text-[#C89B3C]">Rp 0</span>
+                        </div>
+                        <button onclick="openCheckout()" class="w-full py-3 rounded-full bg-gradient-to-r from-[#E2C06B] via-[#C89B3C] to-[#8B5A2B] text-[#FFFDF8] text-xs font-bold tracking-wide shadow-[0_4px_20px_rgba(201,154,59,0.15)] hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer">
+                            Checkout Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <div id="cart-empty-state" class="absolute inset-0 top-16 flex flex-col items-center justify-center space-y-5 z-10 bg-[#F7F1E5]">
+                    <div class="w-20 h-20 rounded-[32px] bg-[#FFFDF8] border border-[#C89B3C]/10 flex items-center justify-center">
+                        <i class="fas fa-shopping-bag text-2xl text-[#C89B3C]/50"></i>
+                    </div>
+                    <div class="text-center space-y-2">
+                        <h3 class="text-base font-bold text-[#16324F] tracking-wide">Keranjang Kosong</h3>
+                        <p class="text-xs text-[#C89B3C]/80 font-medium">Yuk, pesan menu favoritmu!</p>
+                    </div>
+                    <button onclick="switchPage('menu'); selectCategory('semua')" class="px-8 py-2.5 rounded-full bg-gradient-to-r from-[#E2C06B] via-[#C89B3C] to-[#8B5A2B] text-[#FFFDF8] text-xs font-bold shadow-[0_4px_15px_rgba(201,154,59,0.2)] hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+                        Jelajahi Menu
+                    </button>
+                </div>
+
+                <!-- ─── CHECKOUT OVERLAY ─── -->
+                <div id="checkout-overlay" class="absolute inset-0 bg-[#F7F1E5] z-20 hidden p-5 overflow-y-auto">
+                    <div class="flex items-center gap-3 mb-4">
+                        <button onclick="closeCheckout()" class="w-8 h-8 rounded-full bg-[#FFFDF8] border border-[#C89B3C]/20 flex items-center justify-center text-[#8B5A2B] text-xs hover:text-[#C89B3C] transition-colors cursor-pointer active:scale-95">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <h2 class="font-serif-luxury text-xl font-bold text-[#16324F] tracking-wide">Checkout</h2>
+                    </div>
+
+                    <div id="checkout-step-alamat" class="checkout-step active">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#C89B3C] mb-3">Pilih Alamat Pengiriman</h3>
+                        <div id="alamat-list" class="space-y-2"></div>
+                        <button onclick="nextCheckoutStep('pembayaran')" class="w-full mt-4 py-3 rounded-full bg-gradient-to-r from-[#E2C06B] via-[#C89B3C] to-[#8B5A2B] text-[#FFFDF8] text-xs font-bold tracking-wide shadow-[0_4px_20px_rgba(201,154,59,0.15)] hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer">
+                            Lanjut ke Pembayaran →
+                        </button>
+                    </div>
+
+                    <div id="checkout-step-pembayaran" class="checkout-step">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#C89B3C] mb-3">Pilih Metode Pembayaran</h3>
+                        <div id="payment-list" class="space-y-2"></div>
+                        <button onclick="nextCheckoutStep('konfirmasi')" class="w-full mt-4 py-3 rounded-full bg-gradient-to-r from-[#E2C06B] via-[#C89B3C] to-[#8B5A2B] text-[#FFFDF8] text-xs font-bold tracking-wide shadow-[0_4px_20px_rgba(201,154,59,0.15)] hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer">
+                            Lanjut ke Konfirmasi →
+                        </button>
+                    </div>
+
+                    <div id="checkout-step-konfirmasi" class="checkout-step">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#C89B3C] mb-3">Konfirmasi Pesanan</h3>
+                        <div id="checkout-ringkasan" class="bg-[#FFFDF8] rounded-xl p-4 border border-[#C89B3C]/20 space-y-2"></div>
+                        <button onclick="prosesCheckout()" class="w-full mt-4 py-3 rounded-full bg-gradient-to-r from-[#E2C06B] via-[#C89B3C] to-[#8B5A2B] text-[#FFFDF8] text-xs font-bold tracking-wide shadow-[0_4px_20px_rgba(201,154,59,0.15)] hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer">
+                            ✅ Konfirmasi & Bayar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ─── PAGE: PROFIL ─── -->
+            <section id="page-profil" class="hidden p-5 space-y-5">
+                <div id="profil-main">
+                    <div class="flex flex-col items-center text-center pt-3">
+                        <div class="w-20 h-20 rounded-full border-2 border-[#C89B3C] flex items-center justify-center mb-3 bg-gradient-to-br from-[#F7F1E5] to-[#FFFDF8]">
+                            <i class="far fa-user text-2xl text-[#C89B3C]"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-[#16324F] tracking-wide">Nazila Putri Rahmadya</h3>
+                        <p class="text-[10px] text-[#8B5A2B] mt-0.5 tracking-wider">1124210122</p>
+                        <div class="inline-flex items-center gap-1 bg-[#F7F1E5] border border-[#C89B3C]/30 px-2.5 py-0.5 rounded-full mt-2">
+                            <span class="text-[8px] text-[#C89B3C] flex items-center gap-1 font-medium">🏅 Bronze Member</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 mt-4">
+                        <div onclick="goToProfilPage('pesanan')" class="bg-[#FFFDF8] border border-[#C89B3C]/20 rounded-xl p-2.5 flex flex-col items-center cursor-pointer hover:border-[#C89B3C]/50 transition-all hover:shadow-md active:scale-95">
+                            <span class="text-xs font-bold text-[#16324F]" id="total-pesanan">0</span>
+                            <span class="text-[8px] text-[#8B5A2B] mt-0.5">Pesanan</span>
+                        </div>
+                        <div onclick="goToProfilPage('ulasan')" class="bg-[#FFFDF8] border border-[#C89B3C]/20 rounded-xl p-2.5 flex flex-col items-center cursor-pointer hover:border-[#C89B3C]/50 transition-all hover:shadow-md active:scale-95">
+                            <span class="text-xs font-bold text-[#16324F]" id="total-ulasan">0</span>
+                            <span class="text-[8px] text-[#8B5A2B] mt-0.5">Ulasan</span>
+                        </div>
+                        <div onclick="goToProfilPage('poin')" class="bg-[#FFFDF8] border border-[#C89B3C]/20 rounded-xl p-2.5 flex flex-col items-center cursor-pointer hover:border-[#C89B3C]/50 transition-all hover:shadow-md active:scale-95">
+                            <span class="text-xs font-bold text-[#C89B3C]">22k</span>
+                            <span class="text-[8px] text-[#8B5A2B] mt-0.5">Poin</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 mt-4">
+                        <div onclick="goToProfilPage('pesanan')" class="bg-[#FFFDF8] border border-[#C89B3C]/20 rounded-xl p-3.5 flex items-center justify-between cursor-pointer transition-all hover:bg-[#F7F1E5] hover:border-[#C89B3C]/50 active:scale-[0.98]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-7 h-7 rounded-lg bg-[#F7F1E5] border border-[#C89B3C]/20 flex items-center justify-center text-[#C89B3C] text-xs"><i class="fas fa-box"></i></div>
+                                <div><span class="text-xs font-bold text-[#16324F]">Pesanan Saya</span><span class="text-[8px] text-[#8B5A2B] block mt-0.5">Lacak status pesanan</span></div>
+                            </div>
+                            <i class="fas fa-chevron-right text-[8px] text-[#8B5A2B]"></i>
+                        </div>
+
+                        <div onclick="goToProfilPage('alamat')" class="bg-[#FFFDF8] border border-[#C89B3C]/20 rounded-xl p-3.5 flex items-center justify-between cursor-pointer transition-all hover:bg-[#F7F1E5] hover:border-[#C89B3C]/50 active:scale-[0.98]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-7 h-7 rounded-lg bg-[#F7F1E5] border border-[#C89B3C]/20 flex items-center justify-center text-[#C89B3C] text-xs"><i class="fas fa-map-marker-alt"></i></div>
+                                <div><span class="text-xs font-bold text-[#16324F]">Alamat Tersimpan</span><span class="text-[8px] text-[#8B5A2B] block mt-0.5">Kelola alamat pengiriman</span></div>
+                            </div>
+                            <i class="fas fa-chevron-right text-[8px] text-[#8B5A2B]"></i>
+                        </div>
+
+                        <div onclick="goToProfilPage('pembayaran')" class="bg-[#FFFDF8] border border-[#C89B3C]/20 rounded-xl p-3.5 flex items-center justify-between cursor-pointer transition-all hover:bg-[#F7F1E5] hover:border-[#C89B3C]/50 active:scale-[0.98]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-7 h-7 rounded-lg bg-[#F7F1E5] border border-[#C89B3C]/20 flex items-center justify-center text-[#C89B3C] text-xs"><i class="fas fa-wallet"></i></div>
+                                <div><span class="text-xs font-bold text-[#16324F]">Metode Pembayaran</span><span class="text-[8px] text-[#8B5A2B] block mt-0.5">Kelola metode pembayaran</span></div>
+                            </div>
+                            <i class="fas fa-chevron-right text-[8px] text-[#8B5A2B]"></i>
+                        </div>
+
+                        <div onclick="goToProfilPage('ulasan')" class="bg-[#FFFDF8] border border-[#C89B3C]/20 rounded-xl p-3.5 flex items-center justify-between cursor-pointer transition-all hover:bg-[#F7F1E5] hover:border-[#C89B3C]/50 active:scale-[0.98]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-7 h-7 rounded-lg bg-[#F7F1E5] border border-[#C89B3C]/20 flex items-center justify-center text-[#C89B3C] text-xs"><i class="far fa-star"></i></div>
+                                <div><span class="text-xs font-bold text-[#16324F]">Ulasan & Rating</span><span class="text-[8px] text-[#8B5A2B] block mt-0.5">Berikan penilaian</span></div>
+                            </div>
+                            <i class="fas fa-chevron-right text-[8px] text-[#8B5A2B]"></i>
+                        </div>
+
+                        <div onclick="goToProfilPage('tentang')" class="bg-[#FFFDF8] border border-[#C89B3C]/20 rounded-xl p-3.5 flex items-center justify-between cursor-pointer transition-all hover:bg-[#F7F1E5] hover:border-[#C89B3C]/50 active:scale-[0.98]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-7 h-7 rounded-lg bg-[#F7F1E5] border border-[#C89B3C]/20 flex items-center justify-center text-[#C89B3C] text-xs"><i class="fas fa-info-circle"></i></div>
+                                <div><span class="text-xs font-bold text-[#16324F]">Tentang Getas Keju</span><span class="text-[8px] text-[#8B5A2B] block mt-0.5">Versi, lisensi, kebijakan</span></div>
+                            </div>
+                            <i class="fas fa-chevron-right text-[8px] text-[#8B5A2B]"></i>
+                        </div>
+
+                        <div onclick="logout()" class="bg-[#FFFDF8] border border-[#C89B3C]/40 rounded-xl p-3.5 flex items-center justify-between cursor-pointer transition-all hover:bg-[#F7F1E5] hover:border-[#C89B3C] active:scale-[0.98]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-7 h-7 rounded-lg bg-[#F7F1E5] border border-[#C89B3C]/30 flex items-center justify-center text-[#C89B3C] text-xs"><i class="fas fa-sign-out-alt"></i></div>
+                                <div><span class="text-xs font-bold text-[#C89B3C]">Logout</span><span class="text-[8px] text-[#8B5A2B] block mt-0.5">Keluar dari akun</span></div>
+                            </div>
+                            <i class="fas fa-chevron-right text-[8px] text-[#C89B3C]"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ─── SUB PAGES ─── -->
+
+                <!-- Pesanan Saya -->
+                <div id="profil-pesanan" class="profil-subpage">
+                    <div class="flex items-center gap-3 mb-4">
+                        <button onclick="goToProfilPage('main')" class="w-8 h-8 rounded-full bg-[#FFFDF8] border border-[#C89B3C]/20 flex items-center justify-center text-[#8B5A2B] text-xs hover:text-[#C89B3C] transition-colors cursor-pointer active:scale-95">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <h2 class="font-serif-luxury text-xl font-bold text-[#16324F] tracking-wide">Pesanan Saya</h2>
+                    </div>
+                    <div id="daftar-pesanan" class="space-y-3"></div>
+                </div>
+
+                <!-- Alamat Tersimpan -->
+                <div id="profil-alamat" class="profil-subpage">
+                    <div class="flex items-center gap-3 mb-4">
+                        <button onclick="goToProfilPage('main')" class="w-8 h-8 rounded-full bg-[#FFFDF8] border border-[#C89B3C]/20 flex items-center justify-center text-[#8B5A2B] text-xs hover:text-[#C89B3C] transition-colors cursor-pointer active:scale-95">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <h2 class="font-serif-luxury text-xl font-bold text-[#16324F] tracking-wide">Alamat Tersimpan</h2>
+                    </div>
+                    <div id="daftar-alamat" class="space-y-3"></div>
+                    <button onclick="showTambahAlamatProfil()" class="w-full mt-3 py-2.5 border-2 border-dashed border-[#C89B3C]/40 rounded-xl text-[#C89B3C] text-xs font-bold hover:border-[#C89B3C]/60 transition-all cursor-pointer">
+                        + Tambah Alamat Baru
+                    </button>
+                    <div id="form-tambah-alamat-profil" class="hidden mt-3 space-y-3">
+                        <input type="text" id="alamat-label-profil" placeholder="Label (Rumah/Kantor)" class="w-full p-3 rounded-xl border border-[#C89B3C]/30 text-xs focus:outline-none focus:border-[#C89B3C]">
+                        <input type="text" id="alamat-jalan-profil" placeholder="Alamat lengkap" class="w-full p-3 rounded-xl border border-[#C89B3C]/30 text-xs focus:outline-none focus:border-[#C89B3C]">
+                        <input type="text" id="alamat-telepon-profil" placeholder="No. Telepon" class="w-full p-3 rounded-xl border border-[#C89B3C]/30 text-xs focus:outline-none focus:border-[#C89B3C]">
+                        <button onclick="tambahAlamatProfil()" class="w-full py-3 rounded-full bg-gradient-to-r from-[#E2C06B] via-[#C89B3C] to-[#8B5A2B] text-[#FFFDF8] text-xs font-bold tracking-wide hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer">
+                            Simpan Alamat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Metode Pembayaran -->
+                <div id="profil-pembayaran" class="profil-subpage">
+                    <div class="flex items-center gap-3 mb-4">
+                        <button onclick="goToProfilPage('main')" class="w-8 h-8 rounded-full bg-[#FFFDF8] border border-[#C89B3C]/20 flex items-center justify-center text-[#8B5A2B] text-xs hover:text-[#C89B3C] transition-colors cursor-pointer active:scale-95">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <h2 class="font-serif-luxury text-xl font-bold text-[#16324F] tracking-wide">Metode Pembayaran</h2>
+                    </div>
+                    <div id="daftar-pembayaran" class="space-y-3"></div>
+                </div>
+
+                <!-- Ulasan & Rating -->
+                <div id="profil-ulasan" class="profil-subpage">
+                    <div class="flex items-center gap-3 mb-4">
+                        <button onclick="goToProfilPage('main')" class="w-8 h-8 rounded-full bg-[#FFFDF8] border border-[#C89B3C]/20 flex items-center justify-center text-[#8B5A2B] text-xs hover:text-[#C89B3C] transition-colors cursor-pointer active:scale-95">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <h2 class="font-serif-luxury text-xl font-bold text-[#16324F] tracking-wide">Ulasan & Rating</h2>
+                    </div>
+                    <div id="daftar-ulasan" class="space-y-3"></div>
+                </div>
+
+                <!-- Poin -->
+                <div id="profil-poin" class="profil-subpage">
+                    <div class="flex items-center gap-3 mb-4">
+                        <button onclick="goToProfilPage('main')" class="w-8 h-8 rounded-full bg-[#FFFDF8] border border-[#C89B3C]/20 flex items-center justify-center text-[#8B5A2B] text-xs hover:text-[#C89B3C] transition-colors cursor-pointer active:scale-95">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <h2 class="font-serif-luxury text-xl font-bold text-[#16324F] tracking-wide">Poin Saya</h2>
+                    </div>
+                    <div class="bg-[#FFFDF8] rounded-xl p-6 border border-[#C89B3C]/20 text-center">
+                        <i class="fas fa-gem text-3xl text-[#C89B3C]"></i>
+                        <p class="text-2xl font-bold text-[#16324F] mt-2">22.000</p>
+                        <p class="text-[10px] text-[#8B5A2B]">Total Poin yang Terkumpul</p>
+                        <div class="mt-4 h-2 bg-[#F7F1E5] rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-[#C89B3C] to-[#E2C06B] rounded-full" style="width: 55%"></div>
+                        </div>
+                        <p class="text-[8px] text-[#8B5A2B] mt-2">55% menuju Silver Member</p>
+                    </div>
+                </div>
+
+                <!-- Tentang Getas Keju -->
+                <div id="profil-tentang" class="profil-subpage">
+                    <div class="flex items-center gap-3 mb-4">
+                        <button onclick="goToProfilPage('main')" class="w-8 h-8 rounded-full bg-[#FFFDF8] border border-[#C89B3C]/20 flex items-center justify-center text-[#8B5A2B] text-xs hover:text-[#C89B3C] transition-colors cursor-pointer active:scale-95">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <h2 class="font-serif-luxury text-xl font-bold text-[#16324F] tracking-wide">Tentang Getas Keju</h2>
+                    </div>
+                    <div class="bg-[#FFFDF8] rounded-xl p-5 border border-[#C89B3C]/20 space-y-3">
+                        <div class="text-center">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#E2C06B] via-[#C89B3C] to-[#8B5A2B] flex items-center justify-center mx-auto">
+                                <i class="fas fa-bridge text-2xl text-[#FFFDF8]"></i>
+                            </div>
+                            <h3 class="font-serif-luxury text-lg font-bold text-[#16324F] mt-2">Getas Ikan Keju</h3>
+                            <p class="text-[10px] text-[#8B5A2B]">Versi 2.0.0</p>
+                        </div>
+                        <div class="border-t border-[#C89B3C]/20 pt-3">
+                            <p class="text-[10px] text-[#8B5A2B] text-center leading-relaxed">Getas Ikan Keju Bangka — perpaduan autentik ikan tenggiri segar dengan keju premium dalam kemasan modern yang siap menggoyang lidah.</p>
+                            <p class="text-[8px] text-[#8B5A2B] text-center mt-3">Dibuat dengan ❤️ di Bangka</p>
+                            <p class="text-[8px] text-[#8B5A2B] text-center">© 2026 Getas Ikan Keju. All rights reserved.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ═══ BOTTOM NAV ═══ -->
+        <div id="bottom-nav" class="absolute bottom-0 left-0 w-full h-[70px] bg-[#FFFDF8] border-t border-[#C89B3C]/30 px-4 flex justify-between items-center z-40">
+            <button onclick="switchPage('home')" data-nav="home" class="nav-btn active">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </button>
+            <button onclick="selectCategory('semua')" data-nav="menu" class="nav-btn">
+                <i class="fas fa-utensils"></i>
+                <span>Menu</span>
+            </button>
+            <button onclick="switchPage('keranjang')" data-nav="keranjang" class="nav-btn relative">
+                <div class="relative">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span id="cart-badge-nav" class="cart-badge hidden">0</span>
+                </div>
+                <span>Keranjang</span>
+            </button>
+            <button onclick="switchPage('profil')" data-nav="profil" class="nav-btn">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══ JAVASCRIPT ═══ -->
+    <script>
+        // ─── DATA ───
+        const productsData = [
+            { id: 1, name: "Getas Ikan Keju Original", price: 25000, category: "original", tag: "BEST SELLER", tagType: "gold", desc: "Getas ikan tenggiri premium dengan keju cheddar, gurih dan renyah", img: "https://i.ibb.co.com/hJsMXbR6/IMAGE.jpg", rate: 5 },
+            { id: 2, name: "Getas Keju Pedas", price: 28000, category: "pedas", tag: "SPICY", tagType: "gold", desc: "Perpaduan getas keju dengan level pedas yang menggigit", img: "https://i.ibb.co.com/p7Bkwwg/IMAGE.jpg", rate: 5 },
+            { id: 3, name: "Getas Keju Barbeque", price: 30000, category: "bbq", tag: "", tagType: "gold", desc: "Cita rasa barbeque asap yang kaya berpadu dengan keju", img: "https://i.ibb.co.com/LdftWhpb/IMAGE.jpg", rate: 4 },
+            { id: 4, name: "Getas Keju Balado", price: 27000, category: "balado", tag: "PEDAS", tagType: "gold", desc: "Getas keju dengan bumbu balado khas Minang", img: "https://i.ibb.co.com/35yP0QPj/IMAGE.jpg", rate: 5 },
+            { id: 5, name: "Getas Keju Rumput Laut", price: 32000, category: "vegan", tag: "VEGAN", tagType: "gold", desc: "Getas keju dengan taburan rumput laut alami", img: "https://i.ibb.co.com/y3cGGDg/IMAGE.jpg", rate: 5 },
+            { id: 6, name: "Getas Keju Jagung Bakar", price: 30000, category: "jagung", tag: "", tagType: "gold", desc: "Aroma jagung bakar dengan keju meleleh", img: "https://i.ibb.co.com/6cVdHvBR/IMAGE.jpg", rate: 4 },
+            { id: 7, name: "Paket Getas Keluarga", price: 95000, category: "paket", tag: "HEBAT", tagType: "gold", desc: "Paket 4 varian getas keju untuk keluarga", img: "https://i.ibb.co.com/xqrvHZXv/IMAGE.jpg", rate: 5 },
+            { id: 8, name: "Getas Keju Gift Box", price: 125000, category: "paket", tag: "GIFT", tagType: "gold", desc: "Box hadiah premium berisi 5 varian getas keju", img: "https://i.ibb.co.com/xqrvHZXv/IMAGE.jpg", rate: 5 }
+        ];
+
+        const categoriesList = ["semua", "original", "pedas", "bbq", "balado", "paket"];
+
+        // ─── DATA ALAMAT ───
+        let alamatData = [
+            { id: 1, label: "Rumah", jalan: "Jl. Contoh No. 123, Bangka", telepon: "0812-3456-7890" },
+            { id: 2, label: "Kantor", jalan: "Jl. Kerja No. 45, Bangka", telepon: "0812-3456-7891" }
+        ];
+        let alamatTerpilih = null;
+
+        // ─── DATA PEMBAYARAN ───
+        let paymentData = [
+            { id: 1, name: "E-Wallet", icon: "fa-wallet", detail: "OVO / GoPay / DANA" },
+            { id: 2, name: "Transfer Bank", icon: "fa-university", detail: "BCA / Mandiri / BNI" },
+            { id: 3, name: "QRIS", icon: "fa-qrcode", detail: "Scan QRIS" }
+        ];
+        let paymentTerpilih = null;
+
+        // ─── DATA PESANAN & ULASAN ───
+        let pesananData = [];
+        let ulasanData = [];
+        let modalOrderId = null;
+        let selectedRating = 0;
+
+        let cartItems = [];
+        let wishlistItems = [];
+        let wishlistTimeout, cartTimeout;
+
+        // ─── DOM READY ───
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            renderBestSellers();
+            updateCartDOM();
+            updateWishlistDOM();
+            renderAlamat();
+            renderPayment();
+            renderUlasan();
+            updatePesananCount();
+
+            // ─── RATING BINTANG ───
+            document.querySelectorAll('#modal-rating-stars .rating-star').forEach(star => {
+                star.addEventListener('click', function() {
+                    selectedRating = parseInt(this.dataset.value);
+
+                    document.querySelectorAll('#modal-rating-stars .rating-star').forEach(s => {
+                        const value = parseInt(s.dataset.value);
+                        if (value <= selectedRating) {
+                            s.textContent = '⭐';
+                            s.style.color = '#D6B15A';
+                            s.classList.add('active');
+                        } else {
+                            s.textContent = '☆';
+                            s.style.color = '#CBD5E1';
+                            s.classList.remove('active');
+                        }
+                    });
+
+                    const labels = {
+                        1: 'Sangat Buruk 😤',
+                        2: 'Buruk 😕',
+                        3: 'Cukup 😐',
+                        4: 'Bagus 😊',
+                        5: 'Sangat Bagus 🤩'
+                    };
+                    document.getElementById('rating-label').textContent = labels[selectedRating] || 'Pilih rating bintang';
+                    document.getElementById('rating-label').style.color = '#D6B15A';
+                });
+            });
+
+            // Splash screen
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                if (splash) {
+                    splash.classList.add('opacity-0');
+                    setTimeout(() => splash.classList.add('hidden'), 600);
+                }
+            }, 2500);
+        });
+
+        // ─── RENDER FUNCTIONS ───
+        function renderCategories() {
+            const container = document.getElementById('category-pills');
+            if (!container) return;
+            container.innerHTML = '';
+            categoriesList.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = 'category-btn';
+                btn.textContent = cat;
+                btn.onclick = () => selectCategory(cat);
+                if (cat === 'semua') btn.classList.add('active');
+                container.appendChild(btn);
+            });
+        }
+
+        function renderBestSellers() {
+            const grid = document.getElementById('best-seller-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            productsData.slice(0, 4).forEach(item => {
+                const isWishlist = wishlistItems.some(w => w.id === item.id);
+                grid.innerHTML += `
+                    <div class="group bg-[#FFFDF8] rounded-2xl p-3 border border-[#C89B3C]/20 relative flex flex-col justify-between transition-all duration-300 hover:border-[#C89B3C]/60 hover:bg-[#F7F1E5]">
+                        <div>
+                            <div class="h-28 rounded-xl bg-cover bg-center mb-2.5 relative overflow-hidden" style="background-image: url('${item.img}')">
+                                ${item.tag ? `<span class="absolute top-2 left-2 product-tag">${item.tag}</span>` : ''}
+                                <button onclick="toggleWishlistById(${item.id})" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/20 text-[#FFFDF8] flex items-center justify-center text-[10px] backdrop-blur-sm transition-all duration-300 hover:bg-[#C89B3C] hover:text-[#FFFDF8] active:scale-90 cursor-pointer">
+                                    <i class="${isWishlist ? 'fas' : 'far'} fa-heart ${isWishlist ? 'text-[#C89B3C]' : ''}"></i>
+                                </button>
+                            </div>
+                            <h5 class="text-xs font-bold text-[#16324F] leading-tight group-hover:text-[#C89B3C] transition-colors">${item.name}</h5>
+                            <p class="text-[9px] text-[#8B5A2B] mt-1 line-clamp-2 leading-tight">${item.desc}</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-3">
+                            <span class="text-xs font-bold text-[#C89B3C]">Rp ${item.price.toLocaleString('id-ID')}</span>
+                            <button onclick="addToCartById(${item.id})" class="btn-gold w-6 h-6 rounded-full text-xs flex items-center justify-center shadow-md active:scale-90">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function selectCategory(categoryName) {
+            switchPage('menu');
+
+            document.querySelectorAll('#menu-pills-container .category-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent === categoryName);
+            });
+
+            if (!document.querySelector('#menu-pills-container .category-btn')) {
+                renderMenuPills(categoryName);
+            }
+
+            const filtered = categoryName === "semua" ? productsData : productsData.filter(p => p.category === categoryName);
+            const container = document.getElementById('menu-list-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center text-xs text-[#8B5A2B] py-10">Menu belum tersedia.</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const isWishlist = wishlistItems.some(w => w.id === item.id);
+                container.innerHTML += `
+                    <div class="bg-[#FFFDF8] rounded-[32px] p-3 border border-[#C89B3C]/20 flex gap-4 items-center relative transition-all duration-300 hover:border-[#C89B3C]/40">
+                        <div class="w-20 h-20 rounded-2xl bg-cover bg-center flex-shrink-0 relative overflow-hidden" style="background-image: url('${item.img}')"></div>
+                        <div class="flex-1 min-w-0 space-y-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                ${item.tag ? `<span class="product-tag">${item.tag}</span>` : ''}
+                                <h4 class="text-xs font-bold text-[#16324F] truncate">${item.name}</h4>
+                            </div>
+                            <p class="text-[10px] text-[#8B5A2B] line-clamp-2 leading-tight">${item.desc}</p>
+                            <div class="text-xs font-bold text-[#C89B3C] pt-0.5">Rp ${item.price.toLocaleString('id-ID')}</div>
+                        </div>
+                        <button onclick="toggleWishlistById(${item.id})" class="absolute top-3 right-3 text-[#8B5A2B] hover:text-[#C89B3C] text-xs transition-colors cursor-pointer">
+                            <i class="${isWishlist ? 'fas' : 'far'} fa-heart ${isWishlist ? 'text-[#C89B3C]' : ''}"></i>
+                        </button>
+                        <button onclick="addToCartById(${item.id})" class="btn-gold absolute bottom-3 right-3 w-6 h-6 rounded-full text-xs flex items-center justify-center shadow-md active:scale-95">+</button>
+                    </div>
+                `;
+            });
+        }
+
+        function renderMenuPills(activeCat) {
+            const container = document.getElementById('menu-pills-container');
+            if (!container) return;
+            container.innerHTML = '';
+            categoriesList.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = 'category-btn' + (cat === activeCat ? ' active' : '');
+                btn.textContent = cat;
+                btn.onclick = () => selectCategory(cat);
+                container.appendChild(btn);
+            });
+        }
+
+        // ─── NAVIGATION ───
+        function switchPage(pageId) {
+            ['home', 'menu', 'wishlist', 'keranjang', 'profil'].forEach(id => {
+                const el = document.getElementById('page-' + id);
+                if (el) el.classList.toggle('hidden', id !== pageId);
+            });
+
+            document.querySelectorAll('#bottom-nav .nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.nav === pageId);
+            });
+
+            if (pageId === 'wishlist') {
+                updateWishlistDOM();
+            }
+            if (pageId === 'profil') {
+                goToProfilPage('main');
+            }
+        }
+
+        // ─── WISHLIST ───
+        function toggleWishlistById(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            const index = wishlistItems.findIndex(w => w.id === productId);
+            const toast = document.getElementById('toast-wishlist');
+            const title = document.getElementById('wishlist-title');
+            const subtext = document.getElementById('wishlist-subtext');
+            const iconToast = document.getElementById('wishlist-icon-toast');
+
+            clearTimeout(wishlistTimeout);
+
+            if (index === -1) {
+                wishlistItems.push({ ...product });
+                title.innerHTML = 'Masuk Favorit 💛';
+                subtext.innerText = `${product.name} disimpan ke favorit`;
+                iconToast.className = 'fas fa-check';
+                toast.classList.add('show');
+                wishlistTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+            } else {
+                wishlistItems.splice(index, 1);
+                title.innerHTML = 'Dihapus dari Favorit 💔';
+                subtext.innerText = `${product.name} dikeluarkan dari favorit`;
+                iconToast.className = 'fas fa-times';
+                toast.classList.add('show');
+                wishlistTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+            }
+
+            // Re-render semua tampilan
+            renderBestSellers();
+            const currentMenu = document.getElementById('page-menu');
+            if (!currentMenu.classList.contains('hidden')) {
+                const activeCat = document.querySelector('#menu-pills-container .category-btn.active');
+                if (activeCat) selectCategory(activeCat.textContent);
+            }
+            updateWishlistDOM();
+        }
+
+        function updateWishlistDOM() {
+            const container = document.getElementById('wishlist-container');
+            const empty = document.getElementById('wishlist-empty');
+            const badge = document.getElementById('wishlist-badge');
+            const badgeNav = document.getElementById('wishlist-badge-nav');
+
+            // Update badges
+            [badge, badgeNav].forEach(b => {
+                if (b) {
+                    b.textContent = wishlistItems.length;
+                    b.classList.toggle('hidden', wishlistItems.length === 0);
+                }
+            });
+
+            if (wishlistItems.length === 0) {
+                if (container) container.innerHTML = '';
+                if (empty) empty.style.display = 'block';
+                return;
+            }
+            if (empty) empty.style.display = 'none';
+
+            if (container) {
+                container.innerHTML = '';
+                wishlistItems.forEach(item => {
+                    container.innerHTML += `
+                        <div class="bg-[#FFFDF8] rounded-[32px] p-3 border border-[#C89B3C]/20 flex gap-4 items-center relative transition-all duration-300 hover:border-[#C89B3C]/40">
+                            <div class="w-20 h-20 rounded-2xl bg-cover bg-center flex-shrink-0" style="background-image: url('${item.img}')"></div>
+                            <div class="flex-1 min-w-0 space-y-1">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    ${item.tag ? `<span class="product-tag">${item.tag}</span>` : ''}
+                                    <h4 class="text-xs font-bold text-[#16324F] truncate">${item.name}</h4>
+                                </div>
+                                <p class="text-[10px] text-[#8B5A2B] line-clamp-2 leading-tight">${item.desc}</p>
+                                <div class="text-xs font-bold text-[#C89B3C] pt-0.5">Rp ${item.price.toLocaleString('id-ID')}</div>
+                            </div>
+                            <button onclick="toggleWishlistById(${item.id})" class="absolute top-3 right-3 text-[#C89B3C] text-xs transition-colors cursor-pointer hover:text-[#8B5A2B]">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button onclick="addToCartById(${item.id})" class="btn-gold absolute bottom-3 right-3 w-6 h-6 rounded-full text-xs flex items-center justify-center shadow-md active:scale-95">+</button>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        // ─── PROFIL NAVIGATION ───
+        function goToProfilPage(page) {
+            document.querySelectorAll('.profil-subpage').forEach(el => {
+                el.classList.remove('active');
+            });
+            const mainProfil = document.getElementById('profil-main');
+            if (page === 'main') {
+                mainProfil.style.display = 'block';
+                document.querySelectorAll('.profil-subpage').forEach(el => { el.style.display = 'none'; });
+                updatePesananCount();
+                renderUlasan();
+                return;
+            }
+            mainProfil.style.display = 'none';
+            const target = document.getElementById('profil-' + page);
+            if (target) {
+                target.style.display = 'block';
+                target.classList.add('active');
+                if (page === 'alamat') renderAlamat();
+                if (page === 'pembayaran') renderPayment();
+                if (page === 'pesanan') renderPesanan();
+            }
+        }
+
+        // ─── ALAMAT ───
+        function renderAlamat() {
+            const container = document.getElementById('daftar-alamat');
+            if (!container) return;
+            if (alamatData.length === 0) {
+                container.innerHTML = `<div class="text-center text-xs text-[#8B5A2B] py-4">Belum ada alamat tersimpan</div>`;
+                return;
+            }
+            container.innerHTML = '';
+            alamatData.forEach((a, index) => {
+                container.innerHTML += `
+                    <div class="bg-[#FFFDF8] rounded-xl p-4 border border-[#C89B3C]/20 relative">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs font-bold text-[#16324F]">${a.label}</p>
+                                <p class="text-[10px] text-[#8B5A2B] mt-1">${a.jalan}</p>
+                                <p class="text-[10px] text-[#8B5A2B]">${a.telepon}</p>
+                            </div>
+                            <button onclick="hapusAlamat(${index})" class="text-[#C89B3C] text-xs hover:text-[#8B5A2B] transition-colors">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            renderCheckoutAlamat();
+        }
+
+        function renderCheckoutAlamat() {
+            const container = document.getElementById('alamat-list');
+            if (!container) return;
+            if (alamatData.length === 0) {
+                container.innerHTML =
+                    `<div class="text-center text-xs text-[#8B5A2B] py-4">Tambahkan alamat di Profil → Alamat Tersimpan</div>`;
+                return;
+            }
+            container.innerHTML = '';
+            alamatData.forEach(a => {
+                const selected = alamatTerpilih && alamatTerpilih.id === a.id ? 'selected' : '';
+                container.innerHTML += `
+                    <div onclick="pilihAlamat(${a.id})" class="bg-[#FFFDF8] rounded-xl p-4 border-2 border-[#C89B3C]/20 cursor-pointer transition-all hover:border-[#C89B3C]/50 alamat-item ${selected}">
+                        <p class="text-xs font-bold text-[#16324F]">${a.label}</p>
+                        <p class="text-[10px] text-[#8B5A2B]">${a.jalan}</p>
+                        <p class="text-[10px] text-[#8B5A2B]">${a.telepon}</p>
+                        ${selected ? '<span class="text-[8px] text-[#C89B3C] font-bold">✓ Dipilih</span>' : ''}
+                    </div>
+                `;
+            });
+            if (!alamatTerpilih && alamatData.length > 0) {
+                alamatTerpilih = alamatData[0];
+                renderCheckoutAlamat();
+            }
+        }
+
+        function pilihAlamat(id) {
+            alamatTerpilih = alamatData.find(a => a.id === id);
+            renderCheckoutAlamat();
+        }
+
+        function hapusAlamat(index) {
+            if (confirm('Hapus alamat ini?')) {
+                alamatData.splice(index, 1);
+                if (alamatTerpilih && !alamatData.find(a => a.id === alamatTerpilih.id)) {
+                    alamatTerpilih = alamatData.length > 0 ? alamatData[0] : null;
+                }
+                renderAlamat();
+                renderCheckoutAlamat();
+                showToast('🗑️ Alamat Dihapus', 'Alamat berhasil dihapus');
+            }
+        }
+
+        function showTambahAlamatProfil() {
+            const form = document.getElementById('form-tambah-alamat-profil');
+            form.classList.toggle('hidden');
+            if (!form.classList.contains('hidden')) {
+                document.getElementById('alamat-label-profil').value = '';
+                document.getElementById('alamat-jalan-profil').value = '';
+                document.getElementById('alamat-telepon-profil').value = '';
+            }
+        }
+
+        function tambahAlamatProfil() {
+            const label = document.getElementById('alamat-label-profil').value.trim();
+            const jalan = document.getElementById('alamat-jalan-profil').value.trim();
+            const telepon = document.getElementById('alamat-telepon-profil').value.trim();
+            if (!label || !jalan || !telepon) {
+                showToast('⚠️ Data Tidak Lengkap', 'Harap isi semua field');
+                return;
+            }
+            const newAlamat = { id: Date.now(), label: label, jalan: jalan, telepon: telepon };
+            alamatData.push(newAlamat);
+            renderAlamat();
+            document.getElementById('form-tambah-alamat-profil').classList.add('hidden');
+            showToast('✅ Alamat Ditambahkan', `${label} berhasil ditambahkan`);
+        }
+
+        // ─── PEMBAYARAN ───
+        function renderPayment() {
+            const container = document.getElementById('daftar-pembayaran');
+            if (!container) return;
+            container.innerHTML = '';
+            paymentData.forEach((p) => {
+                container.innerHTML += `
+                    <div onclick="pilihPaymentProfil(${p.id})" class="bg-[#FFFDF8] rounded-xl p-4 border-2 border-[#C89B3C]/20 cursor-pointer transition-all hover:border-[#C89B3C]/50 ${paymentTerpilih && paymentTerpilih.id === p.id ? 'selected' : ''}">
+                        <div class="flex items-center gap-3">
+                            <i class="fas ${p.icon} text-[#C89B3C]"></i>
+                            <div>
+                                <p class="text-xs font-bold text-[#16324F]">${p.name}</p>
+                                <p class="text-[10px] text-[#8B5A2B]">${p.detail}</p>
+                            </div>
+                            ${paymentTerpilih && paymentTerpilih.id === p.id ? '<span class="ml-auto text-[8px] text-[#C89B3C] font-bold">✓ Dipilih</span>' : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            renderCheckoutPayment();
+        }
+
+        function pilihPaymentProfil(id) {
+            paymentTerpilih = paymentData.find(p => p.id === id);
+            renderPayment();
+            renderCheckoutPayment();
+            showToast('💳 Pembayaran', `${paymentTerpilih.name} dipilih sebagai metode utama`);
+        }
+
+        function renderCheckoutPayment() {
+            const container = document.getElementById('payment-list');
+            if (!container) return;
+            container.innerHTML = '';
+            paymentData.forEach(p => {
+                const selected = paymentTerpilih && paymentTerpilih.id === p.id ? 'selected' : '';
+                container.innerHTML += `
+                    <div onclick="pilihPayment(${p.id})" class="bg-[#FFFDF8] rounded-xl p-4 border-2 border-[#C89B3C]/20 cursor-pointer transition-all hover:border-[#C89B3C]/50 payment-item ${selected}">
+                        <div class="flex items-center gap-3">
+                            <i class="fas ${p.icon} text-[#C89B3C]"></i>
+                            <div>
+                                <p class="text-xs font-bold text-[#16324F]">${p.name}</p>
+                                <p class="text-[10px] text-[#8B5A2B]">${p.detail}</p>
+                            </div>
+                            ${selected ? '<span class="ml-auto text-[8px] text-[#C89B3C] font-bold">✓ Dipilih</span>' : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            if (!paymentTerpilih && paymentData.length > 0) {
+                paymentTerpilih = paymentData[0];
+                renderCheckoutPayment();
+            }
+        }
+
+        function pilihPayment(id) {
+            paymentTerpilih = paymentData.find(p => p.id === id);
+            renderCheckoutPayment();
+            renderPayment();
+        }
+
+        // ─── CHECKOUT ───
+        function openCheckout() {
+            if (cartItems.length === 0) {
+                showToast('⚠️ Keranjang Kosong', 'Tambahkan produk terlebih dahulu');
+                return;
+            }
+            document.getElementById('checkout-overlay').classList.remove('hidden');
+            document.querySelectorAll('.checkout-step').forEach(el => el.classList.remove('active'));
+            document.getElementById('checkout-step-alamat').classList.add('active');
+            alamatTerpilih = alamatData.length > 0 ? alamatData[0] : null;
+            paymentTerpilih = paymentData.length > 0 ? paymentData[0] : null;
+            renderCheckoutAlamat();
+            renderCheckoutPayment();
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkout-overlay').classList.add('hidden');
+        }
+
+        function nextCheckoutStep(step) {
+            if (step === 'pembayaran' && !alamatTerpilih) {
+                showToast('⚠️ Pilih Alamat', 'Silakan pilih alamat pengiriman');
+                return;
+            }
+            document.querySelectorAll('.checkout-step').forEach(el => el.classList.remove('active'));
+            document.getElementById('checkout-step-' + step).classList.add('active');
+            if (step === 'konfirmasi') {
+                renderRingkasan();
+            }
+        }
+
+        function renderRingkasan() {
+            const container = document.getElementById('checkout-ringkasan');
+            if (!container) return;
+            let total = 0;
+            let itemsHtml = '';
+            cartItems.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                itemsHtml +=
+                    `<p class="text-[10px] text-[#16324F]">${item.name} × ${item.quantity} = Rp ${subtotal.toLocaleString('id-ID')}</p>`;
+            });
+            container.innerHTML = `
+                <div class="space-y-2">
+                    <p class="text-xs font-bold text-[#16324F]">📦 Produk:</p>
+                    ${itemsHtml}
+                    <div class="border-t border-[#C89B3C]/20 pt-2 mt-2">
+                        <p class="text-[10px] text-[#8B5A2B]">📍 ${alamatTerpilih ? alamatTerpilih.label + ' - ' + alamatTerpilih.jalan : 'Belum pilih alamat'}</p>
+                        <p class="text-[10px] text-[#8B5A2B]">💳 ${paymentTerpilih ? paymentTerpilih.name : 'Belum pilih pembayaran'}</p>
+                    </div>
+                    <div class="border-t border-[#C89B3C]/20 pt-2 mt-2 flex justify-between">
+                        <span class="text-xs font-bold text-[#16324F]">Total</span>
+                        <span class="text-base font-bold text-[#C89B3C]">Rp ${total.toLocaleString('id-ID')}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function prosesCheckout() {
+            if (!alamatTerpilih) {
+                showToast('⚠️ Pilih Alamat', 'Silakan pilih alamat pengiriman');
+                return;
+            }
+            if (!paymentTerpilih) {
+                showToast('⚠️ Pilih Pembayaran', 'Silakan pilih metode pembayaran');
+                return;
+            }
+            const total = cartItems.reduce((acc, i) => acc + (i.price * i.quantity), 0);
+            const orderId = '#GETAS-' + String(Date.now()).slice(-4);
+            const newOrder = {
+                id: orderId,
+                items: [...cartItems],
+                total: total,
+                alamat: { ...alamatTerpilih },
+                payment: { ...paymentTerpilih },
+                status: 'Diproses',
+                date: new Date().toLocaleDateString('id-ID')
+            };
+            pesananData.unshift(newOrder);
+            cartItems = [];
+            updateCartDOM();
+            closeCheckout();
+            showToast('✅ Pesanan Berhasil!', `Pesanan ${orderId} - Total Rp ${total.toLocaleString('id-ID')}`);
+            updatePesananCount();
+            setTimeout(() => switchPage('profil'), 500);
+        }
+
+        // ─── PESANAN ───
+        function renderPesanan() {
+            const container = document.getElementById('daftar-pesanan');
+            if (!container) return;
+            if (pesananData.length === 0) {
+                container.innerHTML =
+                    `<div class="text-center text-xs text-[#8B5A2B] py-10">Belum ada pesanan</div>`;
+                return;
+            }
+            container.innerHTML = '';
+            pesananData.forEach((order) => {
+                const statusColor = order.status === 'Selesai' ? '#5BA3A0' : '#C89B3C';
+                const statusBg = order.status === 'Selesai' ? '#5BA3A0/10' : '#C89B3C/10';
+                const sudahUlas = order.diulas || false;
+
+                container.innerHTML += `
+                    <div class="bg-[#FFFDF8] rounded-xl p-4 border border-[#C89B3C]/20">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-[#16324F]">${order.id}</span>
+                            <span class="text-[8px] font-bold px-2 py-1 rounded-full" style="color:${statusColor}; background:${statusBg}">${order.status}</span>
+                        </div>
+                        ${order.items.map(item => `<p class="text-[10px] text-[#8B5A2B] mt-1">${item.name} × ${item.quantity}</p>`).join('')}
+                        <p class="text-[10px] text-[#8B5A2B]">${order.date} · Rp ${order.total.toLocaleString('id-ID')}</p>
+                        <p class="text-[8px] text-[#8B5A2B] mt-1">📍 ${order.alamat.label} · 💳 ${order.payment.name}</p>
+                        <div class="flex gap-2 mt-2">
+                            ${order.status === 'Diproses' ? 
+                                `<button onclick="selesaikanPesanan('${order.id}')" class="text-[8px] text-[#C89B3C] font-bold hover:underline">Tandai Selesai</button>` : 
+                                ''
+                            }
+                            ${order.status === 'Selesai' && !sudahUlas ? 
+                                `<button onclick="bukaModalUlasan('${order.id}')" class="text-[8px] text-[#C89B3C] font-bold hover:underline">⭐ Beri Ulasan</button>` : 
+                                ''
+                            }
+                            ${sudahUlas ? `<span class="text-[8px] text-[#5BA3A0] font-bold">✓ Sudah diulas</span>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            updatePesananCount();
+        }
+
+        function selesaikanPesanan(orderId) {
+            const order = pesananData.find(o => o.id === orderId);
+            if (order) {
+                order.status = 'Selesai';
+                renderPesanan();
+                showToast('✅ Pesanan Selesai', `Pesanan ${orderId} telah selesai! Silakan beri ulasan.`);
+                setTimeout(() => {
+                    if (confirm(`Apakah Anda ingin memberi ulasan untuk pesanan ${orderId}?`)) {
+                        bukaModalUlasan(orderId);
+                    }
+                }, 500);
+            }
+        }
+
+        function bukaModalUlasan(orderId) {
+            modalOrderId = orderId;
+            selectedRating = 0;
+
+            document.querySelectorAll('#modal-rating-stars .rating-star').forEach(s => {
+                s.textContent = '☆';
+                s.style.color = '#CBD5E1';
+                s.classList.remove('active');
+            });
+            document.getElementById('rating-label').textContent = 'Pilih rating bintang';
+            document.getElementById('rating-label').style.color = '#8B5A2B';
+
+            const order = pesananData.find(o => o.id === orderId);
+            if (order && order.items.length > 0) {
+                const productNames = order.items.map(item => item.name).join(', ');
+                document.getElementById('ulasan-produk').textContent = `${productNames}`;
+            }
+
+            document.getElementById('modal-ulasan-text').value = '';
+            document.getElementById('ulasan-order-id').textContent = `Pesanan: ${orderId}`;
+            document.getElementById('modal-ulasan').classList.add('show');
+        }
+
+        function closeModalUlasan() {
+            document.getElementById('modal-ulasan').classList.remove('show');
+            modalOrderId = null;
+        }
+
+        function kirimUlasanDariModal() {
+            const text = document.getElementById('modal-ulasan-text').value.trim();
+            if (selectedRating === 0) {
+                showToast('⚠️ Pilih Rating', 'Klik bintang untuk memberi rating');
+                return;
+            }
+            if (!text) {
+                showToast('⚠️ Tulis Ulasan', 'Harap tulis ulasanmu');
+                return;
+            }
+
+            const order = pesananData.find(o => o.id === modalOrderId);
+            let productName = 'Getas Ikan Keju';
+            if (order && order.items.length > 0) {
+                productName = order.items.map(item => item.name).join(', ');
+            }
+
+            if (order) {
+                order.diulas = true;
+            }
+
+            ulasanData.unshift({
+                rating: selectedRating,
+                product: productName,
+                text: text,
+                date: new Date().toLocaleDateString('id-ID')
+            });
+
+            closeModalUlasan();
+            renderPesanan();
+            renderUlasan();
+            showToast('⭐ Ulasan Terkirim', 'Terima kasih atas ulasanmu!');
+        }
+
+        // ─── ULASAN ───
+        function renderUlasan() {
+            const container = document.getElementById('daftar-ulasan');
+            if (!container) return;
+            if (ulasanData.length === 0) {
+                container.innerHTML =
+                    `<div class="text-center text-xs text-[#8B5A2B] py-4">Belum ada ulasan</div>`;
+                return;
+            }
+            container.innerHTML = '';
+            ulasanData.forEach(u => {
+                const stars = '⭐'.repeat(u.rating) + '☆'.repeat(5 - u.rating);
+                container.innerHTML += `
+                    <div class="bg-[#FFFDF8] rounded-xl p-4 border border-[#C89B3C]/20">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[#D6B15A]">${stars}</span>
+                            <span class="text-[10px] text-[#8B5A2B]">${u.rating}.0</span>
+                        </div>
+                        <p class="text-[10px] text-[#16324F] mt-1">"${u.text}"</p>
+                        <p class="text-[8px] text-[#8B5A2B] mt-1">${u.product} · ${u.date}</p>
+                    </div>
+                `;
+            });
+            const totalEl = document.getElementById('total-ulasan');
+            if (totalEl) totalEl.textContent = ulasanData.length;
+        }
+
+        function updatePesananCount() {
+            const el = document.getElementById('total-pesanan');
+            if (el) el.textContent = pesananData.length;
+        }
+
+        // ─── LOGOUT ───
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin keluar dari akun Getas Ikan Keju?')) {
+                showToast('👋 Logout Berhasil', 'Sampai jumpa lagi!');
+
+                setTimeout(() => {
+                    const splash = document.getElementById('splash-screen');
+                    if (splash) {
+                        splash.classList.remove('hidden', 'opacity-0');
+                        splash.classList.add('opacity-100');
+
+                        setTimeout(() => {
+                            switchPage('home');
+                            splash.classList.add('opacity-0');
+                            setTimeout(() => splash.classList.add('hidden'), 600);
+                        }, 2000);
+                    }
+                }, 500);
+            }
+        }
+
+        // ─── PROMO COPY ───
+        function copyPromoCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                const toast = document.getElementById('toast-cart');
+                const title = document.getElementById('cart-title');
+                const subtext = document.getElementById('cart-subtext');
+                const icon = document.getElementById('cart-icon-toast');
+                clearTimeout(cartTimeout);
+                icon.className = 'fas fa-ticket-alt';
+                title.innerHTML = 'Kode Disalin! 🎫';
+                subtext.innerText = `Gunakan kode ${code} saat checkout`;
+                toast.classList.add('show');
+                cartTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+            }).catch(() => {});
+        }
+
+        // ─── CART OPERATIONS ───
+        function addToCartById(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cartItems.find(i => i.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cartItems.push({ ...product, quantity: 1 });
+            }
+
+            showCartToast(product.name);
+            updateCartDOM();
+        }
+
+        function changeQuantity(productId, delta) {
+            const item = cartItems.find(i => i.id === productId);
+            if (!item) return;
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                cartItems = cartItems.filter(i => i.id !== productId);
+            }
+            updateCartDOM();
+        }
+
+        function removeCartItem(productId) {
+            cartItems = cartItems.filter(i => i.id !== productId);
+            updateCartDOM();
+        }
+
+        function clearAllCart() {
+            if (cartItems.length === 0) return;
+            if (confirm('Hapus semua item di keranjang?')) {
+                cartItems = [];
+                updateCartDOM();
+            }
+        }
+
+        function updateCartDOM() {
+            const emptyState = document.getElementById('cart-empty-state');
+            const footer = document.getElementById('cart-footer-summary');
+            const itemsContainer = document.getElementById('cart-items-list');
+            const badgeNav = document.getElementById('cart-badge-nav');
+
+            const totalQty = cartItems.reduce((acc, i) => acc + i.quantity, 0);
+
+            if (badgeNav) {
+                badgeNav.textContent = totalQty;
+                badgeNav.classList.toggle('hidden', totalQty === 0);
+            }
+
+            if (cartItems.length === 0) {
+                emptyState?.classList.remove('hidden');
+                footer?.classList.add('hidden');
+                if (itemsContainer) itemsContainer.innerHTML = '';
+                return;
+            }
+
+            emptyState?.classList.add('hidden');
+            footer?.classList.remove('hidden');
+
+            if (itemsContainer) {
+                itemsContainer.innerHTML = '';
+                let total = 0;
+
+                cartItems.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    const displayName = item.name.length > 16 ? item.name.substring(0, 14) + '...' : item.name;
+
+                    itemsContainer.innerHTML += `
+                        <div class="bg-[#FFFDF8] rounded-[32px] p-4 border border-[#C89B3C]/20 flex items-center justify-between transition-all duration-300">
+                            <div class="flex items-center gap-4 min-w-0 flex-1">
+                                <div class="w-16 h-16 rounded-[18px] bg-cover bg-center flex-shrink-0" style="background-image: url('${item.img}')"></div>
+                                <div class="flex flex-col min-w-0 space-y-2">
+                                    <h4 class="text-xs font-bold text-[#16324F] truncate">${displayName}</h4>
+                                    <p class="text-[11px] text-[#C89B3C] font-medium">Rp ${item.price.toLocaleString('id-ID')}</p>
+                                    <div class="flex items-center gap-2.5">
+                                        <button onclick="changeQuantity(${item.id}, -1)" class="qty-btn">−</button>
+                                        <span class="text-xs font-bold text-[#16324F] min-w-[12px] text-center">${item.quantity}</span>
+                                        <button onclick="changeQuantity(${item.id}, 1)" class="qty-btn">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end justify-between h-16 pl-2 flex-shrink-0">
+                                <span class="text-xs font-bold text-[#C89B3C]">Rp ${itemTotal.toLocaleString('id-ID')}</span>
+                                <button onclick="removeCartItem(${item.id})" class="text-[#8B5A2B] hover:text-[#C0392B] text-[11px] transition-colors cursor-pointer active:scale-90">
+                                    <i class="far fa-trash-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                const totalEl = document.getElementById('cart-total-price');
+                if (totalEl) totalEl.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            }
+        }
+
+        function showCartToast(productName) {
+            const toast = document.getElementById('toast-cart');
+            const title = document.getElementById('cart-title');
+            const subtext = document.getElementById('cart-subtext');
+            const icon = document.getElementById('cart-icon-toast');
+
+            clearTimeout(cartTimeout);
+            icon.className = 'fas fa-shopping-basket';
+            title.innerHTML = 'Ditambahkan! 🎉';
+            subtext.innerText = `${productName} masuk ke keranjang`;
+
+            toast.classList.add('show');
+            cartTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-cart');
+            const titleEl = document.getElementById('cart-title');
+            const subtextEl = document.getElementById('cart-subtext');
+            const iconEl = document.getElementById('cart-icon-toast');
+            clearTimeout(cartTimeout);
+            iconEl.className = 'fas fa-info-circle';
+            titleEl.innerHTML = title;
+            subtextEl.innerText = message;
+            toast.classList.add('show');
+            cartTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+    </script>
+
+</body>
+
+</html>
